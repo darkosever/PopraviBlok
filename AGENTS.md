@@ -70,7 +70,7 @@ Preberi relevantno dokumentacijo pred delom:
 - **State**: React Context za globalno stanje (`context/`), lokalni `useState` drugod.
 - **Supabase klici**: izključno preko klienta v `frontend/src/lib/supabase.ts`. Ne ustvarjaj novih klientov.
 - **Routing**: react-router-dom v7, vse rute registriraj v `main.tsx`.
-- **Testi**: Vitest, soseda `*.test.ts(x)` datoteka ob modulu ki ga testira. Poglej skill `write-test`.
+- **Testi**: Vitest, datoteke v `__tests__/<ime>.test.ts(x)` subdir poleg modula, ki ga testiraš (npr. `lib/dashboard/__tests__/sort.test.ts`). Konvencije: skill `write-test`.
 - **Jezik UI**: slovenščina. Komentarji in docs so lahko v slovenščini.
 
 ## Pravila pred PR

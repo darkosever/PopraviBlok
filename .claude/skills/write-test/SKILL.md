@@ -18,8 +18,27 @@ Pisanje testov za PopraviBlok frontend po obstoječih konvencijah.
 ## Osnove
 
 - **Framework**: Vitest (`frontend/vitest.config.ts`).
-- **UI**: `@testing-library/react` (če še ni nameščen, uporabi `npm i -D @testing-library/react @testing-library/jest-dom`).
+- **UI**: `@testing-library/react` + `jsdom` (že nameščeni v `devDependencies`).
 - **Zagon**: `cd frontend && npm test` (CI) ali `npm run test:coverage` (pokritost).
+
+### DOM okolje — per-file pragma
+
+`vitest.config.ts` uporablja `environment: 'node'` (zaščitena pot v AGENTS.md — se ne spreminja). Za komponentne in hook teste, ki potrebujejo DOM, dodaj na **prvo vrstico** test datoteke:
+
+```ts
+// @vitest-environment jsdom
+```
+
+Pure funkcijski testi (brez DOM-a, brez `render`, brez `renderHook`) ostanejo v privzetem `node` okolju — nič ne dodajaš.
+
+Če `@testing-library/react` ali `jsdom` manjkata (star checkout), poženi:
+
+```sh
+cd frontend && npm i -D @testing-library/react @testing-library/jest-dom \
+  @testing-library/dom jsdom
+```
+
+> Opomba: `@testing-library/jest-dom` je pinnan na `^6` zaradi `vitest@3` peer-dep omejitve; `v8` bo smiseln po nadgradnji vitest-a.
 
 ## Lokacija in poimenovanje
 
@@ -52,10 +71,14 @@ describe('imeFunkcije', () => {
 ## Vzorec — React komponenta
 
 ```tsx
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import MyComponent from '../MyComponent';
+
+afterEach(() => cleanup());
 
 describe('MyComponent', () => {
   it('prikaže naslov', () => {
@@ -64,6 +87,11 @@ describe('MyComponent', () => {
   });
 });
 ```
+
+Boilerplate razlaga:
+- `// @vitest-environment jsdom` — prva vrstica, aktivira DOM okolje samo za ta file.
+- `import '@testing-library/jest-dom/vitest'` — razširi `expect` z matcher-ji (`toBeInTheDocument`, `toHaveAttribute`, ...). Brez tega: `Invalid Chai property: toBeInTheDocument`.
+- `afterEach(cleanup)` — RTL ne nalaga globalnega setupa (zaščitena pot `vitest.config.ts`), zato odmontiraj ročno; brez tega se prejšnji render nabira v DOM in naslednji test najde "fantome".
 
 ## Mock Supabase
 

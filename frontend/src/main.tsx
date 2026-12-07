@@ -12,6 +12,8 @@ import AdminRoute from './components/AdminRoute';
 import AdminLayout from './pages/admin/AdminLayout';
 import BuildingRequests from './pages/admin/BuildingRequests';
 import IssueDetail from './pages/IssueDetail';
+import ManagerRoute from './components/ManagerRoute';
+import ManagerDashboard from './pages/ManagerDashboard';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -22,6 +24,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="/register" element={<Register />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<Home />} />
+            <Route element={<ManagerRoute />}>
+              <Route path="/dashboard" element={<ManagerDashboard />} />
+            </Route>
             <Route element={<AdminRoute />}>
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<Navigate to="buildings" replace />} />
