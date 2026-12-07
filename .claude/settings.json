@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./frontend/.env)",
+      "Read(./frontend/.env.*)",
+      "Read(./supabase/.env)",
+      "Read(./supabase/.env.*)",
+      "Write(./.env*)",
+      "Write(./frontend/.env*)",
+      "Write(./supabase/.env*)",
+      "Write(./.github/workflows/**)",
+      "Edit(./.github/workflows/**)",
+      "Write(./supabase/migrations/**)",
+      "Edit(./supabase/migrations/**)",
+      "Write(./frontend/eslint.config.js)",
+      "Write(./frontend/vite.config.ts)",
+      "Write(./frontend/vitest.config.ts)",
+      "Bash(rm -rf*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -fd*)",
+      "Bash(git checkout .*)",
+      "Bash(sudo *)",
+      "Bash(curl * | sh*)",
+      "Bash(curl * | bash*)"
+    ],
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "Bash(npm test*)",
+      "Bash(npm run test*)",
+      "Bash(npx eslint*)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git branch*)",
+      "Bash(git checkout -b*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -qE '\"file_path\"\\s*:\\s*\".*/frontend/src/.*\\.(ts|tsx|js|jsx)\"'; then FILE=$(echo \"$CLAUDE_TOOL_INPUT\" | sed -nE 's/.*\"file_path\"\\s*:\\s*\"([^\"]+)\".*/\\1/p'); (cd frontend && npx eslint --fix \"${FILE#*/frontend/}\" 2>&1 | tail -20) || true; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

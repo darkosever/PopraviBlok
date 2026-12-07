@@ -63,3 +63,28 @@ Registriraj se v aplikaciji, v Supabase Studiu (http://localhost:54323) nastavi 
 
 ### Delovni proces
 GitHub Project (Board): To Do → Doing → Done: <povezava>
+
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **[Claude Code](https://claude.com/claude-code)** (CLI).
+
+### Zagon agenta
+```bash
+# iz korena repozitorija
+claude            # zažene interaktivno sejo
+# ali single prompt:
+claude -p "pregled strukture"
+```
+Agent samodejno prebere `CLAUDE.md` (ki kaže na `AGENTS.md`), uporabi `.claude/settings.json` (permissions + hooks) in registrira MCP strežnike iz `.mcp.json`. Za GitHub MCP nastavi okoljsko spremenljivko `GITHUB_TOKEN` (osebni access token).
+
+### Pregled datotek za agenta
+
+| Datoteka / mapa | Vsebina |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Glavna navodila — ukazi, struktura, konvencije, zaščitene poti |
+| [`CLAUDE.md`](CLAUDE.md) | Kazalec na `AGENTS.md` za Claude Code |
+| [`.claude/settings.json`](.claude/settings.json) | Varnostne omejitve (deny/allow) + PostToolUse hook za ESLint |
+| [`.claude/skills/add-page/`](.claude/skills/add-page/SKILL.md) | Skill: dodajanje nove strani |
+| [`.claude/skills/write-test/`](.claude/skills/write-test/SKILL.md) | Skill: pisanje Vitest testov |
+| [`.mcp.json`](.mcp.json) | MCP: GitHub strežnik (token iz `$GITHUB_TOKEN`) |
+| [`docs/specs/`](docs/specs/) | Spec-flow za nove funkcionalnosti (spec → plan → tasks) |
