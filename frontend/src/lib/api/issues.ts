@@ -67,6 +67,18 @@ export async function listIssues(buildingId: string, page: number, search: strin
   return { rows: data, total: count ?? 0 };
 }
 
+// Nadzorna plošča upravnika: aktivne prijave bloka brez paginacije. Razvrščanje
+// in filtriranje se izvedeta v klientu (prioritetni custom vrstni red).
+export async function listDashboardIssues(buildingId: string) {
+  const { data, error } = await supabase
+    .from('issues')
+    .select('id, title, status, priority, location, created_at, category_id, categories(name)')
+    .eq('building_id', buildingId)
+    .not('status', 'in', ACTIVE);
+  if (error) throw error;
+  return data ?? [];
+}
+
 // Serviser: samo prijave, dodeljene njemu (AC1, AC5)
 export async function listAssignedIssues(userId: string, page: number, search: string) {
   const from = page * ISSUES_PAGE_SIZE;

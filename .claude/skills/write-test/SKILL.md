@@ -71,10 +71,14 @@ describe('imeFunkcije', () => {
 ## Vzorec — React komponenta
 
 ```tsx
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import MyComponent from '../MyComponent';
+
+afterEach(() => cleanup());
 
 describe('MyComponent', () => {
   it('prikaže naslov', () => {
@@ -83,6 +87,11 @@ describe('MyComponent', () => {
   });
 });
 ```
+
+Boilerplate razlaga:
+- `// @vitest-environment jsdom` — prva vrstica, aktivira DOM okolje samo za ta file.
+- `import '@testing-library/jest-dom/vitest'` — razširi `expect` z matcher-ji (`toBeInTheDocument`, `toHaveAttribute`, ...). Brez tega: `Invalid Chai property: toBeInTheDocument`.
+- `afterEach(cleanup)` — RTL ne nalaga globalnega setupa (zaščitena pot `vitest.config.ts`), zato odmontiraj ročno; brez tega se prejšnji render nabira v DOM in naslednji test najde "fantome".
 
 ## Mock Supabase
 
