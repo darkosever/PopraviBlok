@@ -84,7 +84,7 @@ Poišči navigacijo (`frontend/src/components/` — npr. navbar/sidebar) in doda
 
 ### 4. Smoke test
 
-Pot: `frontend/src/pages/__tests__/<PageName>.test.tsx` (ali ob komponenti).
+Pot: `frontend/src/pages/__tests__/<PageName>.test.tsx` (vedno v `__tests__/` subdir poleg modula, nikoli ob datoteki).
 Primer:
 
 ```tsx
