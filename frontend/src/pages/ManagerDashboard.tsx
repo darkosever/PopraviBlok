@@ -105,14 +105,18 @@ export default function ManagerDashboard() {
     [rows, filter],
   );
 
-  function toggle<K extends keyof FilterState>(group: K, id: FilterState[K][number]) {
-    setFilter((f) => {
-      const current = f[group];
-      const next = current.includes(id)
-        ? current.filter((v) => v !== id)
-        : [...current, id];
-      return { ...f, [group]: next };
-    });
+  function toggleIn<T extends string>(list: T[], id: T): T[] {
+    return list.includes(id) ? list.filter((v) => v !== id) : [...list, id];
+  }
+
+  function toggleStatus(id: Enums<'issue_status'>) {
+    setFilter((f) => ({ ...f, statuses: toggleIn(f.statuses, id) }));
+  }
+  function togglePriority(id: Enums<'issue_priority'>) {
+    setFilter((f) => ({ ...f, priorities: toggleIn(f.priorities, id) }));
+  }
+  function toggleCategory(id: string) {
+    setFilter((f) => ({ ...f, categories: toggleIn(f.categories, id) }));
   }
 
   function clearFilters() {
@@ -167,7 +171,7 @@ export default function ManagerDashboard() {
               count: counts[s],
             }))}
             selected={filter.statuses}
-            onToggle={(id) => toggle('statuses', id as Enums<'issue_status'>)}
+            onToggle={(id) => toggleStatus(id as Enums<'issue_status'>)}
           />
           <FilterChips
             label="Prioriteta"
@@ -177,13 +181,13 @@ export default function ManagerDashboard() {
               count: priorityCounts[p],
             }))}
             selected={filter.priorities}
-            onToggle={(id) => toggle('priorities', id as Enums<'issue_priority'>)}
+            onToggle={(id) => togglePriority(id as Enums<'issue_priority'>)}
           />
           <FilterChips
             label="Kategorija"
             options={categoryOptions}
             selected={filter.categories}
-            onToggle={(id) => toggle('categories', id)}
+            onToggle={toggleCategory}
           />
           <div className="mgr-filters-actions">
             <button type="button" className="mgr-clear-btn" onClick={clearFilters}>
