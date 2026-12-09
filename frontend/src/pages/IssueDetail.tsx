@@ -13,6 +13,7 @@ import StatusActions from '../components/StatusActions';
 import TechnicianActions from '../components/TechnicianActions';
 import ReporterActions from '../components/ReporterActions';
 import ReopenNotice from '../components/ReopenNotice';
+import CommentsSection from '../components/CommentsSection';
 
 type Issue = NonNullable<Awaited<ReturnType<typeof getIssue>>>;
 const fmt = (s: string) => new Date(s).toLocaleString('sl-SI');
@@ -23,6 +24,7 @@ export default function IssueDetail() {
   const uid = session!.user.id;
   const [issue, setIssue] = useState<Issue | null>(null);
   const [isManager, setIsManager] = useState(false);
+  const [isResident, setIsResident] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -40,6 +42,7 @@ export default function IssueDetail() {
         .eq('user_id', uid).eq('building_id', data.building_id).eq('status', 'APPROVED').maybeSingle();
       setIssue(data);
       setIsManager(m?.role === 'MANAGER');
+      setIsResident(m?.role === 'RESIDENT');
       setError(null);
     } catch {
       setError('Prijave ni bilo mogoče naložiti.');
@@ -72,6 +75,11 @@ export default function IssueDetail() {
               <p className="issue-desc">{issue.description}</p>
               <h2 className="section-title">Potek obravnave</h2>
               <IssueTimeline key={issue.updated_at} issueId={issue.id} />
+
+              <CommentsSection
+                issueId={issue.id}
+                canComment={isManager || isResident || issue.assignee_id === uid}
+              />
             </article>
 
             <aside className="issue-side">
