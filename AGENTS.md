@@ -116,4 +116,9 @@ Agent ima dodatno omejeno:
 
 ## MCP
 
-`.mcp.json` konfigurira **GitHub MCP** za pregled PR-jev in issues. Token se bere iz okoljske spremenljivke `GITHUB_TOKEN`. Nikoli ne commitaj tokena.
+`.mcp.json` registrira dva strežnika:
+
+- **`github`** — uradni GitHub MCP za pregled PR-jev in issues. Bere `$GITHUB_TOKEN`.
+- **`popraviblok`** — lastni strežnik v `mcp-server/` (TS, uradni MCP SDK) z orodji za branje in pisanje proti Supabase backendu. Bere `$SUPABASE_URL`, `$SUPABASE_ANON_KEY`, `$POPRAVIBLOK_AGENT_EMAIL`, `$POPRAVIBLOK_AGENT_PASSWORD`. Pred prvim zagonom: `cd mcp-server && npm install && npm run build`. Podrobnosti v [`mcp-server/README.md`](mcp-server/README.md).
+
+Nikoli ne commitaj poverilnic v konfiguracijo — vse gre prek env.
