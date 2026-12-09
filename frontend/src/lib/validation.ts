@@ -2,6 +2,7 @@ export const MAX_ISSUE_WORDS = 300;
 export const MAX_LOCATION_CHARS = 50;
 export const MAX_TITLE_CHARS = 100;
 export const MIN_REOPEN_CHARS = 10;
+export const MAX_COMMENT_CHARS = 1000;
 
 export function countWords(s: string): number {
   return s.trim() ? s.trim().split(/\s+/).length : 0;
@@ -60,5 +61,12 @@ export function validateJoinBuilding(code: string, apartment: string): JoinError
 export function validateReopenReason(reason: string): string | undefined {
   if (!reason.trim()) return 'Razlog je obvezen.';
   if (reason.trim().length < MIN_REOPEN_CHARS) return `Razlog mora imeti vsaj ${MIN_REOPEN_CHARS} znakov.`;
+  return undefined;
+}
+
+export function validateComment(body: string): string | undefined {
+  const t = body.trim();
+  if (!t) return 'Komentar ne sme biti prazen.';
+  if (t.length > MAX_COMMENT_CHARS) return `Komentar ima lahko največ ${MAX_COMMENT_CHARS} znakov.`;
   return undefined;
 }

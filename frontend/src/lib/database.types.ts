@@ -55,7 +55,33 @@ isOneToOne: false
                     "id"?: string,"name"?: string
                   }
                   Relationships: [
-                    
+
+                  ]
+                },"comments": {
+                  Row: {
+                    "author_id": string,"body": string,"created_at": string,"id": string,"issue_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"body": string,"created_at"?: string,"id"?: string,"issue_id": string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string,"created_at"?: string,"id"?: string,"issue_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "comments_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "comments_issue_id_fkey"
+      columns: ["issue_id"]
+isOneToOne: false
+      referencedRelation: "issues"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"issue_events": {
                   Row: {
@@ -199,6 +225,20 @@ isOneToOne: false
 "can_read_issues":
 { Args: { "b": string }; Returns: boolean
                            },
+"create_comment":
+{ Args: { "p_body": string,"p_issue": string }; Returns: {
+              "author_id": string,
+"body": string,
+"created_at": string,
+"id": string,
+"issue_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "comments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "create_issue":
 { Args: { "p_building": string,"p_category": string,"p_description": string,"p_location": string,"p_title": string }; Returns: {
               "assignee_id": string | null,
