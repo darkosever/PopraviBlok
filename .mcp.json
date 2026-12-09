@@ -6,6 +6,16 @@
       "env": {
         "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
       }
+    },
+    "popraviblok": {
+      "command": "node",
+      "args": ["mcp-server/dist/index.js"],
+      "env": {
+        "SUPABASE_URL": "${SUPABASE_URL}",
+        "SUPABASE_ANON_KEY": "${SUPABASE_ANON_KEY}",
+        "AGENT_EMAIL": "${POPRAVIBLOK_AGENT_EMAIL}",
+        "AGENT_PASSWORD": "${POPRAVIBLOK_AGENT_PASSWORD}"
+      }
     }
   }
 }
